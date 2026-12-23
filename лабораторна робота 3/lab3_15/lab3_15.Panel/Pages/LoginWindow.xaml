@@ -1,0 +1,31 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="400"
+    ResizeMode="NoResize"
+    Title="Вхід у панель"
+    Width="420"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab3_15_panel.LoginWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+    <Border Margin="20" Style="{StaticResource CardStyle}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource TitleStyle}" Text="Вхід у панель" />
+            <TextBlock Style="{StaticResource MutedStyle}" Text="Система бронювання та купівлі авіаквитків" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Логін" />
+            <TextBox x:Name="LoginBox" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Пароль" />
+            <PasswordBox x:Name="PasswordBox" />
+
+            <TextBlock Style="{StaticResource ErrorStyle}" x:Name="ErrorText" />
+            <Button Click="LoginClick" Content="Увійти" IsDefault="True" x:Name="LoginButton" />
+            <TextBlock Margin="0,10,0,0" Style="{StaticResource MutedStyle}" TextWrapping="Wrap"
+                       Text="Демо-облікові записи: admin / admin, kasa1 / 1111, kasa2 / 2222, kasa3 / 3333" />
+        </StackPanel>
+    </Border>
+</Window>

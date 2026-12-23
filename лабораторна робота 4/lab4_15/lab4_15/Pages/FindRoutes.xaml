@@ -1,0 +1,43 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="560"
+    ResizeMode="NoResize"
+    Title="Пошук найефективнішого маршруту"
+    Width="500"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab4_15.FindRoutes"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+    <Border Margin="20" Style="{StaticResource CardStyle}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource TitleStyle}" Text="Пошук маршруту" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Пункт вильоту" />
+            <TextBox Text="{Binding Departure, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Пункт прильоту" />
+            <TextBox Text="{Binding Arrival, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Дата вильоту (РРРР-ММ-ДД)" />
+            <TextBox Text="{Binding Date, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+            <Button Click="SearchClick" Content="Знайти маршрут" />
+
+            <TextBlock Margin="0,10,0,4" Style="{StaticResource ValueStyle}" Text="{Binding ResultText}" />
+
+            <ItemsControl ItemsSource="{Binding Routes}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Style="{StaticResource ValueStyle}" Text="{Binding}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Button Click="CloseClick" Content="Закрити" HorizontalAlignment="Center" Margin="0,14,0,0" Style="{StaticResource SecondaryButton}" />
+        </StackPanel>
+    </Border>
+</Window>

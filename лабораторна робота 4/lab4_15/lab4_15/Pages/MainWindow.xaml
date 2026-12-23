@@ -1,0 +1,55 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="640"
+    MinHeight="460"
+    MinWidth="760"
+    Title="Система бронювання та купівлі авіаквитків"
+    Width="960"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab4_15.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+
+    <DockPanel Margin="20">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Click="RoutesClick" Content="Пошук маршруту" />
+                <Button Click="AddFlightClick" Content="Додати авіарейс" />
+            </StackPanel>
+            <TextBlock FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Text="Пошук авіарейсів" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <Border DockPanel.Dock="Top" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Margin="0,2,8,10" Text="{Binding Departure, UpdateSourceTrigger=PropertyChanged}" ToolTip="Пункт вильоту" />
+                    <TextBox Grid.Column="1" Margin="0,2,8,10" Text="{Binding Arrival, UpdateSourceTrigger=PropertyChanged}" ToolTip="Пункт прильоту" />
+                    <TextBox Grid.Column="2" Margin="0,2,8,10" Text="{Binding Date, UpdateSourceTrigger=PropertyChanged}" ToolTip="Дата (РРРР-ММ-ДД), необов'язково" />
+                    <Button Click="SearchClick" Content="Знайти" Grid.Column="3" Height="34" Margin="0,2,0,10" />
+                </Grid>
+                <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+                <TextBlock Style="{StaticResource MutedStyle}" Text="Двічі клацніть на авіарейс, щоб переглянути деталі й купити квиток." />
+            </StackPanel>
+        </Border>
+
+        <ProgressBar DockPanel.Dock="Bottom" IsIndeterminate="True" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+
+        <DataGrid ItemsSource="{Binding Flights}" MouseDoubleClick="Grid_MouseDoubleClick" x:Name="Grid">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding Departure}" Header="Виліт" Width="1.3*" />
+                <DataGridTextColumn Binding="{Binding Arrival}" Header="Приліт" Width="1.3*" />
+                <DataGridTextColumn Binding="{Binding DepartureAt}" Header="Дата й час вильоту" Width="1.5*" />
+                <DataGridTextColumn Binding="{Binding FlightTimeMinutes, StringFormat='{}{0} хв'}" Header="Тривалість" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

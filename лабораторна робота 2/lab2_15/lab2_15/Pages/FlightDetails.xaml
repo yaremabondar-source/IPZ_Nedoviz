@@ -1,0 +1,75 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="820"
+    ResizeMode="NoResize"
+    Title="Авіарейс — деталі"
+    Width="520"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab2_15.FlightDetails"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Border Margin="20" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TitleStyle}" Text="{Binding Route}" />
+                <TextBlock Style="{StaticResource MutedStyle}" Text="{Binding Schedule}" />
+                <Button Click="EditClick" Content="Редагувати авіарейс" HorizontalAlignment="Left" Style="{StaticResource SecondaryButton}" />
+
+                <Border BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="0,1,0,0" Margin="0,14,0,10" />
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="Ім'я пасажира (для купівлі/бронювання)" />
+                <TextBox Text="{Binding PassengerName, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+
+                <ItemsControl ItemsSource="{Binding TicketClasses}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock FontWeight="Bold" Text="{Binding ClassName}" />
+                                        <TextBlock Style="{StaticResource MutedStyle}">
+                                            <Run Text="{Binding Price, Mode=OneWay, StringFormat='{}{0:0} грн'}" />
+                                            <Run Text=" · вільно " />
+                                            <Run Text="{Binding AvailableSeats, Mode=OneWay}" />
+                                            <Run Text=" з " />
+                                            <Run Text="{Binding TotalSeats, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <Button Click="BuyClick" Content="Купити" Tag="{Binding}" />
+                                        <Button Click="ReserveClick" Content="Забронювати" Style="{StaticResource SecondaryButton}" Tag="{Binding}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="0,1,0,0" Margin="0,14,0,10" />
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="Додати клас квитків" />
+                <ComboBox ItemsSource="{Binding ClassOptions}" SelectedItem="{Binding NewClassName}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Margin="0,2,8,10" Text="{Binding NewQuantity, UpdateSourceTrigger=PropertyChanged}" ToolTip="Кількість" />
+                    <TextBox Grid.Column="1" Margin="0,2,8,10" Text="{Binding NewPrice, UpdateSourceTrigger=PropertyChanged}" ToolTip="Ціна, грн" />
+                    <Button Click="AddClassClick" Content="Додати" Grid.Column="2" Height="34" Margin="0,2,0,10" />
+                </Grid>
+
+                <Button Click="CloseClick" Content="Закрити" HorizontalAlignment="Center" Style="{StaticResource SecondaryButton}" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Window>
